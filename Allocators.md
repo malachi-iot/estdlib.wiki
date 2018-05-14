@@ -25,3 +25,9 @@ This may sound fiddly, and it is.  However, committing to this approach yields a
 
 The underlying mechanisms are abstracted via template metaprogramming so if you _really_ wanted that hard drive swap to virtual pagefile, it's conceivable.  But it's more likely you want a memory pool, or perhaps even repurpose code that was originally memory pooled to conventional allocation.
 
+## Fixed-buffer shenanigans
+
+So, not only are we warping time and bringing back 1995-era coding, but also with a few extra tricks (not specifically handle-based) we are cloaking fixed buffers as dynamic memory and then stuffing them into things.  Namely the string support does this.  
+
+This produces a nifty upside of providing a unified string library which can either be fully dynamic like the std::string you love, or scale down to the footprint of a 1970's era C string while maintaining a shared code base (and therefore calling surface) between the two.  Neat!
+
