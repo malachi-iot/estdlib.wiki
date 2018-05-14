@@ -15,7 +15,7 @@ c) fine tunable system managed memory
 
 What does that mean "fine tunable system managed memory"?  I bet you think I've gone insane, that I'm gonna suggest you hook up a hard drive so that you can do swapping on your ARM M0.  Hang in there!!  That's not (exactly) where we're going here..
 
-We start with the rudimentary memory-handle concept.  I.E. an actual pointer is only available at the *last moment* after a lock is issued on the handle.  After the pointer is used, it is unlocked and the pointer becomes invalid - potentially forever.  
+We start with the rudimentary memory-handle concept.  I.E. an actual pointer is only available at the *last moment* after a lock is issued on the handle.  After the pointer is used, it is unlocked and the pointer becomes invalid - potentially forever.  Memory itself remains allocated, just not immediately accessible.
 
 This may sound fiddly, and it is.  However, committing to this approach yields a few important benefits:
 
