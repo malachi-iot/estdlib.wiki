@@ -10,9 +10,11 @@ Due to the varying nature of allocators, the nature of how to get at this data v
 
 * `is_stateful` = is the underlying allocator something that is instantiated, or is it a global
 * `is_singular` = is the underlying allocator a one-shot fixed (such as a static stack allocation) or dynamic
-  (regular malloc behavior)
+  (regular malloc behavior).
 * `has_size` = does allocator manage a queryable size metadata with the handle/pointer (true) or do we need to
   track it ourself
+
+Singular allocators have a distinguishing characteristic where no specific pointer or handle is required, since it represents a pre-allocation of one and only one buffer.  So we ephemerally use a bool for the handle, but really the handle is specialized & optimized out.  Recall our allocators deviate from spec in that we `lock` a handle to get at its underlying buffer.
 
 ## Allocator Profiles
 
