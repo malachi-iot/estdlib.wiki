@@ -23,13 +23,13 @@ Singular allocators have a distinguishing characteristic where no specific point
 | fixed_singlebuf_allocator | yes | yes | ? | compile-time constant sized buffer.  Either a pointer or inline array
 | fixed_singledynamicbuf_allocator | yes | yes | ? | runtime constant sized buffer.  Expected to be a pointer
 
-NOTE: It is expected the above will be renamed to layer1, layer2, etc. to simplify understanding
+NOTE: It is expected the above will be renamed to `layer1::fixed_allocator`, `layer2::fixed_allocator`, etc. to simplify naming
 
 
 # impl::allocated_array
 
 Building on `handle_descriptor`, `impl::allocated_array` also tracks how much of the `handle_descriptor` we are actually using.  
 
-So, in std-library terms, think of handle_descriptor's size as `std::vector::capacity`, while `impl::allocated_array`'s size as `std::vector::size`.
+So, in std-library terms, think of `handle_descriptor::size()` as `std::vector::capacity()`, while `impl::allocated_array`'s size as `std::vector::size()`.
 
 Note that `impl::allocated_array` feeds `estd::basic_string` and therefore supports null-terminated sizing.  This is a large part of why it is specialized, so as to not track an underlying `int size` during null-terminated scenarios
