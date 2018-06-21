@@ -16,10 +16,12 @@ Due to the varying nature of allocators, the nature of how to get at this data v
 
 ## Allocator Profiles
 
-| name | is_stateful | is_singular | has_size |
-| ---- | ----------- | ----------- | -------- |
-| fixed_singlebuf_allocator | yes | yes | ? |
-| fixed_singledynamicbuf_allocator | yes | yes | ? |
+| name | is_stateful | is_singular | has_size | description |
+| ---- | ----------- | ----------- | -------- | ----------- |
+| fixed_singlebuf_allocator | yes | yes | ? | compile-time constant sized buffer.  Either a pointer or inline array
+| fixed_singledynamicbuf_allocator | yes | yes | ? | runtime constant sized buffer.  Expected to be a pointer
+
+NOTE: It is expected the above will be renamed to layer1, layer2, etc. to simplify understanding
 
 
 # impl::allocated_array
