@@ -20,8 +20,8 @@ Singular allocators have a distinguishing characteristic where no specific point
 
 | name | is_stateful | is_singular | has_size | description |
 | ---- | ----------- | ----------- | -------- | ----------- |
-| fixed_singlebuf_allocator | yes | yes | ? | compile-time constant sized buffer.  Either a pointer or inline array
-| fixed_singledynamicbuf_allocator | yes | yes | ? | runtime constant sized buffer.  Expected to be a pointer
+| fixed_singlebuf_allocator | yes | yes | yes | compile-time constant sized buffer.  Either a pointer or inline array
+| fixed_singledynamicbuf_allocator | yes | yes | yes | runtime constant sized buffer.  Expected to be a pointer
 
 NOTE: It is expected the above will be renamed to `layer1::fixed_allocator`, `layer2::fixed_allocator`, etc. to simplify naming
 
