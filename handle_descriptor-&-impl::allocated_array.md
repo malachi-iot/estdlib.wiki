@@ -1,0 +1,27 @@
+# handle_descriptor
+
+This class is a set of specializaions to minimize memory usage for handle interactions.  There are 3 things handle_descriptor tracks:
+
+* The underlying allocator
+* The handle itself
+* The size of memory allocated to the handle
+
+Due to the varying nature of allocators, the nature of how to get at this data varies a lot.  We break it down as follows:
+
+* `is_stateful` = is the underlying allocator something that is instantiated, or is it a global
+* `is_singular` = is the underlying allocator a one-shot fixed (such as a static stack allocation) or dynamic
+  (regular malloc behavior)
+* `has_size` = does allocator manage a queryable size metadata with the handle/pointer (true) or do we need to
+  track it ourself
+
+## current allocator profiles
+
+| name | is_stateful | is_singular | has_size |
+| ---- | ----------- | ----------- | -------- |
+| fixed_singlebuf_allocator | yes | yes | ? |
+| fixed_singledynamicbuf_allocator | yes | yes | ? |
+
+
+# impl::allocated_array
+
+Building on `handle_descriptor`, `impl::allocated_array` also tracks how much of the `handle_descriptor` we are actually using.  So, in std-library terms, think of handle_descriptor's size as std::vector::capacity, while impl::allocated_array's size as std::vector::size
