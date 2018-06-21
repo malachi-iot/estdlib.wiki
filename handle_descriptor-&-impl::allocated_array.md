@@ -14,7 +14,7 @@ Due to the varying nature of allocators, the nature of how to get at this data v
 * `has_size` = does allocator manage a queryable size metadata with the handle/pointer (true) or do we need to
   track it ourself
 
-## current allocator profiles
+## Allocator Profiles
 
 | name | is_stateful | is_singular | has_size |
 | ---- | ----------- | ----------- | -------- |
@@ -24,4 +24,8 @@ Due to the varying nature of allocators, the nature of how to get at this data v
 
 # impl::allocated_array
 
-Building on `handle_descriptor`, `impl::allocated_array` also tracks how much of the `handle_descriptor` we are actually using.  So, in std-library terms, think of handle_descriptor's size as std::vector::capacity, while impl::allocated_array's size as std::vector::size
+Building on `handle_descriptor`, `impl::allocated_array` also tracks how much of the `handle_descriptor` we are actually using.  
+
+So, in std-library terms, think of handle_descriptor's size as `std::vector::capacity`, while `impl::allocated_array`'s size as `std::vector::size`.
+
+Note that `impl::allocated_array` feeds `estd::basic_string` and therefore supports null-terminated sizing.  This is a large part of why it is specialized, so as to not track an underlying `int size` during null-terminated scenarios
