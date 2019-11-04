@@ -19,6 +19,10 @@ To compensate for lack of virtual functions, streambufs use an *impl* paradigm. 
 
 ### in_span_streambuf
 
+### out_stringbuf
+
+### in_stringbuf
+
 # IOS
 
 ostream and istream accept a directly embedded templatized streambuf rather than a pointer (though
