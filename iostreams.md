@@ -1,0 +1,23 @@
+# Streambufs
+
+Generally speaking these eschew virtual functions and furthermore deviate from stock `std` streambufs in the following ways:
+
+* direct buffer access is public, so `eback`, `pbase`, `gptr` etc are fully accessible
+* `peek` and friends operate slightly differently to be more non-blocking friendly (more on this later)
+* input and output streambufs are fully decoupled so you only incur overhead for the variety you use
+* `TBase` style hierarchy so that you may combine input and output together to form a more traditional streambuf if desired
+
+## Streambuf impl
+
+To compensate for lack of virtual functions, streambufs use an *impl* paradigm.  More on this later
+
+## Provided streambufs
+
+### out_span_streambuf
+
+### in_span_streambuf
+
+# IOS
+
+ostream and istream accept a directly embedded templatized streambuf rather than a pointer (though
+being template driven, a reference is viable also)
