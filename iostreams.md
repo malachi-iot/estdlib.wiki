@@ -21,3 +21,11 @@ To compensate for lack of virtual functions, streambufs use an *impl* paradigm. 
 
 ostream and istream accept a directly embedded templatized streambuf rather than a pointer (though
 being template driven, a reference is viable also)
+
+## ostream
+
+operator `<<` has some implementation.  More on this later
+
+## istream
+
+operator `>>` is very unimplemented.  PR anyone?
