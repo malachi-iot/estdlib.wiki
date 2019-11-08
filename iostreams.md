@@ -9,8 +9,7 @@ Generally speaking these eschew virtual functions and furthermore deviate from s
 * input and output streambufs are fully decoupled so you only incur overhead for the variety you use
 * `TBase` style hierarchy so that you may combine input and output together to form a more traditional streambuf if desired
 
-
-In the following ways, it's congruent, if not identical:
+### In the following ways, it's congruent, if not identical:
 
 * `in_avail` operates in the dumb way described in `std`:  
    * -1 for definitely no characters available
