@@ -8,7 +8,15 @@ Generally speaking these eschew virtual functions and furthermore deviate from s
 * `peek` and friends operate slightly differently to be more non-blocking friendly (more on this later)
 * input and output streambufs are fully decoupled so you only incur overhead for the variety you use
 * `TBase` style hierarchy so that you may combine input and output together to form a more traditional streambuf if desired
-* `in_avail` operates in the dumb way described in `std`.  -1 for definitely no characters available, 0 for maybe/maybe not, > 0 if definitely that # is available
+
+
+In the following ways, it's congruent, if not identical:
+
+* `in_avail` operates in the dumb way described in `std`:  
+   * -1 for definitely no characters available
+   * 0 for maybe/maybe not
+   * &gt; 0 if definitely that # is available
+   * note that *our* in_avail() is quite serious when it returns -1 , possibly more so than `std`.  One gets the impression `std` you might later call in_avail() after it returns -1 and it might give you > 0.  Not so with ours
 
 ## Streambuf impl
 
@@ -19,6 +27,15 @@ To compensate for lack of virtual functions, streambufs use an *impl* paradigm. 
 ### out_span_streambuf
 
 ### in_span_streambuf
+
+## Experimental non-blocking
+
+Experimenting with streambuf whose calls take a `bool blocking` flag, defaulting to `true`.  This affords us the possibility to technically be API compatible with extensions that are familiar.  The downside is the calls for nonblocking are a little ugly, i.e.:
+
+    rdbuf()->sbump(false);
+
+At the `istream` and `ostream` level though it's theoretically possible (and fitting with their architecture) to hide all that with a `blocking` flag tracked at the instance level.
+
 
 ### out_stringbuf
 
