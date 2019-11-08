@@ -27,15 +27,6 @@ To compensate for lack of virtual functions, streambufs use an *impl* paradigm. 
 
 ### in_span_streambuf
 
-## Experimental non-blocking
-
-Experimenting with streambuf whose calls take a `bool blocking` flag, defaulting to `true`.  This affords us the possibility to technically be API compatible with extensions that are familiar.  The downside is the calls for nonblocking are a little ugly, i.e.:
-
-    rdbuf()->sbump(false);
-
-At the `istream` and `ostream` level though it's theoretically possible (and fitting with their architecture) to hide all that with a `blocking` flag tracked at the instance level.
-
-
 ### out_stringbuf
 
 ### in_stringbuf
@@ -52,3 +43,13 @@ operator `<<` has some implementation.  More on this later
 ## istream
 
 operator `>>` is very unimplemented.  PR anyone?
+
+## Experimental non-blocking
+
+Experimenting with streambuf whose calls take a `bool blocking` flag, defaulting to `true`.  This affords us the possibility to technically be API compatible with extensions that are familiar.  The downside is the calls for nonblocking are a little ugly, i.e.:
+
+    rdbuf()->sbump(false);
+
+At the `istream` and `ostream` level though it's theoretically possible (and fitting with their architecture) to hide all that with a `blocking` flag tracked at the instance level.
+
+
