@@ -52,4 +52,12 @@ Experimenting with streambuf whose calls take a `bool blocking` flag, defaulting
 
 At the `istream` and `ostream` level though it's theoretically possible (and fitting with their architecture) to hide all that with a `blocking` flag tracked at the instance level.
 
+# Iterators
+
+## istreambuf_iterator
+
+We deviate slightly from `std` flavor in support of non-blocking behavior.
+We return `int_type` from char traits rather than `CharT`.  This is to facilitate returning `eof`.
+Thought process is: *end* iterator marks just what it always does, while `eof` means no data *at the moment*.  
+
 
